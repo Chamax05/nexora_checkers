@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0B0C10">
+  <meta name="description" content="Checkers Online: World Arena by Nexora IT Solutions. Play checkers online and offline. Challenge your friends and compete with players around the world.">
+  <meta property="og:title" content="Checkers Online: World Arena — Nexora IT Solutions">
+  <meta property="og:description" content="Think Smart. Play Bold. Conquer the World. Play checkers online and offline on Android.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/logo.png">
+  <title>Checkers Online: World Arena — Nexora IT Solutions</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #0B0C10;
+      --bg-surface: #12141B;
+      --bg-surface-elevated: #171A23;
+      --bg-showcase: #0D0F15;
+      --gold: #D4AF37;
+      --gold-bright: #EBD079;
+      --gold-muted: #9E7F22;
+      --gold-line: rgba(212, 175, 55, 0.22);
+      --gold-line-strong: rgba(212, 175, 55, 0.48);
+      --border-subtle: rgba(255, 255, 255, 0.07);
+      --text-primary: #F7F4EC;
+      --text-secondary: #B2B7C4;
+      --text-muted: #767C8B;
+      --radius-card: 24px;
+      --radius-pill: 999px;
+      --font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      height: 100%;
+      background-color: var(--bg-base);
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle architectural checkers pattern */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-color: var(--bg-base);
+      background-image:
+        conic-gradient(
+          rgba(212, 175, 55, 0.028) 90deg,
+          transparent 90deg 180deg,
+          rgba(212, 175, 55, 0.028) 180deg 270deg,
+          transparent 270deg
+        );
+      background-size: 72px 72px;
+      background-position: center center;
+    }
+
+    /* Soft studio vignette + warm gold atmospheric glow */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 900px 540px at 68% 48%, rgba(212, 175, 55, 0.085) 0%, rgba(212, 175, 55, 0.02) 45%, transparent 72%),
+        radial-gradient(ellipse 680px 440px at 26% 54%, rgba(212, 175, 55, 0.04) 0%, transparent 65%),
+        radial-gradient(circle at 50% 50%, transparent 32%, rgba(7, 8, 11, 0.92) 100%);
+    }
+
+    /* =========================================
+       NAVIGATION HEADER
+       ========================================= */
+    .site-header {
+      width: 100%;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 12, 16, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--gold-line);
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 28px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+
+    .brand:hover,
+    .brand:focus-visible {
+      color: var(--gold-bright);
+      outline: none;
+    }
+
+    .brand-emblem {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.18), rgba(212, 175, 55, 0.04));
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-emblem::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      transform: rotate(45deg);
+      border-radius: 1.5px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.015em;
+      text-decoration: none;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.02);
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover,
+    .nav-tab:focus-visible {
+      color: var(--gold-bright);
+      border-color: var(--gold-line-strong);
+      background: rgba(212, 175, 55, 0.1);
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.12);
+      outline: none;
+    }
+
+    .nav-tab.is-active {
+      color: var(--gold-bright);
+      border-color: rgba(212, 175, 55, 0.42);
+      background: rgba(212, 175, 55, 0.12);
+    }
+
+    .nav-tab svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      color: var(--gold);
+    }
+
+    /* =========================================
+       MAIN HERO SHOWCASE STAGE
+       ========================================= */
+    .main-stage {
+      flex: 1;
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 32px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .game-card {
+      width: 100%;
+      max-width: 980px;
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      background: linear-gradient(155deg, rgba(22, 25, 34, 0.96) 0%, rgba(13, 15, 21, 0.99) 100%);
+      border: 1px solid var(--gold-line);
+      box-shadow:
+        0 32px 84px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(255, 255, 255, 0.025) inset,
+        0 1px 0 rgba(235, 208, 121, 0.18) inset;
+    }
+
+    /* Refined top gold accent hairline */
+    .game-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent 5%, rgba(212, 175, 55, 0.7) 35%, rgba(235, 208, 121, 0.9) 50%, rgba(212, 175, 55, 0.7) 65%, transparent 95%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Left Column: Structured Editorial Info + CTA */
+    .card-content {
+      padding: 48px 46px 46px 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .studio-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      margin-bottom: 20px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(212, 175, 55, 0.26);
+      background: rgba(212, 175, 55, 0.07);
+      color: var(--gold-bright);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .studio-kicker::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px rgba(212, 175, 55, 0.8);
+    }
+
+    .game-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.08;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #FFFFFF 12%, #E8D59B 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .game-subtitle {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .game-subtitle::after {
+      content: "";
+      width: 44px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.75), transparent);
+    }
+
+    .game-tagline {
+      font-size: 1.04rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: #EFE2BC;
+      margin-bottom: 10px;
+    }
+
+    .game-description {
+      font-size: 0.95rem;
+      line-height: 1.68;
+      color: var(--text-secondary);
+      max-width: 44ch;
+      margin-bottom: 26px;
+    }
+
+    /* Compact structured highlights derived strictly from game modes */
+    .feature-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 18px;
+      padding: 12px 0;
+      margin-bottom: 28px;
+      width: 100%;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      list-style: none;
+    }
+
+    .feature-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #D2D6E0;
+    }
+
+    .feature-dot {
+      width: 5px;
+      height: 5px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    /* Action Row */
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .play-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 13px 26px;
+      border-radius: 13px;
+      text-decoration: none;
+      color: #0B0C10;
+      background: linear-gradient(135deg, #F3DC8B 0%, #D4AF37 55%, #B88F22 100%);
+      border: 1px solid rgba(255, 245, 206, 0.5);
+      box-shadow:
+        0 12px 30px rgba(212, 175, 55, 0.25),
+        0 1px 0 rgba(255, 255, 255, 0.45) inset;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .play-button:hover,
+    .play-button:focus-visible {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+      box-shadow:
+        0 16px 38px rgba(212, 175, 55, 0.36),
+        0 1px 0 rgba(255, 255, 255, 0.6) inset;
+      outline: none;
+    }
+
+    .play-button:active {
+      transform: translateY(0);
+    }
+
+    .play-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .play-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.15;
+    }
+
+    .play-kicker {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      opacity: 0.82;
+    }
+
+    .play-label {
+      font-size: 1.06rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .platform-note {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* Right Column: Illuminated Emblem Showcase Panel */
+    .card-showcase {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 44px 36px;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(212, 175, 55, 0.13) 0%, rgba(212, 175, 55, 0.03) 44%, transparent 72%),
+        linear-gradient(180deg, rgba(16, 18, 26, 0.96) 0%, rgba(10, 11, 16, 0.98) 100%);
+      border-left: 1px solid rgba(212, 175, 55, 0.14);
+      isolation: isolate;
+    }
+
+    /* Subtle dark board grid inside the showcase panel */
+    .card-showcase::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        conic-gradient(
+          rgba(212, 175, 55, 0.035) 90deg,
+          transparent 90deg 180deg,
+          rgba(212, 175, 55, 0.035) 180deg 270deg,
+          transparent 270deg
+        );
+      background-size: 36px 36px;
+      mask-image: radial-gradient(circle at 50% 50%, #000 18%, transparent 76%);
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 18%, transparent 76%);
+    }
+
+    .emblem-frame {
+      position: relative;
+      padding: 14px;
+      border-radius: 34px;
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      background: linear-gradient(160deg, rgba(212, 175, 55, 0.08), rgba(11, 12, 16, 0.65));
+      box-shadow:
+        0 26px 58px rgba(0, 0, 0, 0.72),
+        0 0 42px rgba(212, 175, 55, 0.12);
+    }
+
+    .emblem-frame::before {
+      content: "";
+      position: absolute;
+      inset: -14px;
+      border-radius: 44px;
+      border: 1px solid rgba(212, 175, 55, 0.1);
+      pointer-events: none;
+    }
+
+    .game-logo {
+      display: block;
+      width: 218px;
+      height: 218px;
+      object-fit: cover;
+      border-radius: 22px;
+      border: 1.5px solid rgba(212, 175, 55, 0.5);
+      background-color: #0E1016;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .emblem-caption {
+      margin-top: 22px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       MINIMAL FOOTER
+       ========================================= */
+    .site-footer {
+      width: 100%;
+      border-top: 1px solid rgba(212, 175, 55, 0.12);
+      background: rgba(11, 12, 16, 0.72);
+    }
+
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 15px 28px;
+      text-align: center;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       RESPONSIVE BREAKPOINTS
+       ========================================= */
+    @media (max-width: 860px) {
+      .main-stage {
+        padding: 24px 18px;
+      }
+
+      .game-card {
+        max-width: 520px;
+        grid-template-columns: 1fr;
+      }
+
+      .card-showcase {
+        order: -1;
+        padding: 32px 24px 24px;
+        border-left: none;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.14);
+      }
+
+      .emblem-frame {
+        padding: 10px;
+        border-radius: 26px;
+      }
+
+      .emblem-frame::before {
+        inset: -10px;
+        border-radius: 34px;
+      }
+
+      .game-logo {
+        width: 124px;
+        height: 124px;
+        border-radius: 18px;
+      }
+
+      .emblem-caption {
+        display: none;
+      }
+
+      .card-content {
+        padding: 28px 26px 32px;
+        align-items: center;
+        text-align: center;
+      }
+
+      .studio-kicker {
+        margin-bottom: 14px;
+      }
+
+      .game-subtitle {
+        margin-bottom: 18px;
+      }
+
+      .game-subtitle::before,
+      .game-subtitle::after {
+        content: "";
+        width: 24px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.7));
+      }
+
+      .game-subtitle::after {
+        background: linear-gradient(270deg, transparent, rgba(212, 175, 55, 0.7));
+      }
+
+      .game-description {
+        margin-bottom: 20px;
+      }
+
+      .feature-strip {
+        justify-content: center;
+        margin-bottom: 22px;
+      }
+
+      .cta-row {
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+      }
+
+      .play-button {
+        width: 100%;
+        max-width: 260px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .header-inner {
+        padding: 0 14px;
+        height: 54px;
+      }
+
+      .brand {
+        font-size: 0.72rem;
+        letter-spacing: 0.09em;
+        gap: 8px;
+      }
+
+      .brand-emblem {
+        width: 20px;
+        height: 20px;
+      }
+
+      .brand-emblem::after {
+        width: 6px;
+        height: 6px;
+      }
+
+      .nav-tabs {
+        gap: 6px;
+      }
+
+      .nav-tab {
+        padding: 6px 10px;
+        font-size: 0.74rem;
+        gap: 5px;
+      }
+
+      .nav-tab svg {
+        width: 13px;
+        height: 13px;
+      }
+
+      .main-stage {
+        padding: 16px 14px;
+      }
+
+      .game-card {
+        border-radius: 20px;
+      }
+
+      .card-showcase {
+        padding: 24px 20px 20px;
+      }
+
+      .game-logo {
+        width: 104px;
+        height: 104px;
+        border-radius: 16px;
+      }
+
+      .card-content {
+        padding: 22px 20px 26px;
+      }
+
+      .studio-kicker {
+        font-size: 0.64rem;
+        padding: 4px 10px;
+        margin-bottom: 12px;
+      }
+
+      .game-title {
+        font-size: 1.68rem;
+      }
+
+      .game-subtitle {
+        font-size: 0.76rem;
+        letter-spacing: 0.24em;
+        margin-bottom: 14px;
+      }
+
+      .game-tagline {
+        font-size: 0.92rem;
+      }
+
+      .game-description {
+        font-size: 0.87rem;
+        line-height: 1.6;
+        margin-bottom: 16px;
+      }
+
+      .feature-strip {
+        gap: 8px 14px;
+        padding: 10px 0;
+        margin-bottom: 18px;
+      }
+
+      .feature-item {
+        font-size: 0.73rem;
+      }
+
+      .footer-inner {
+        padding: 13px 16px;
+        font-size: 0.74rem;
+      }
+    }
+
+    @media (max-width: 375px) {
+      .brand {
+        font-size: 0.66rem;
+        letter-spacing: 0.05em;
+      }
+
+      .brand-emblem {
+        display: none;
+      }
+
+      .nav-tab {
+        padding: 5px 8px;
+        font-size: 0.7rem;
+      }
+    }
+
+    /* Compact laptop height optimization (1280x720 / 1366x768) */
+    @media (max-height: 700px) and (min-width: 861px) {
+      .main-stage {
+        padding: 18px 28px;
+      }
+
+      .card-content {
+        padding: 34px 40px 34px 44px;
+      }
+
+      .card-showcase {
+        padding: 32px 28px;
+      }
+
+      .game-logo {
+        width: 186px;
+        height: 186px;
+      }
+
+      .studio-kicker {
+        margin-bottom: 14px;
+      }
+
+      .game-subtitle {
+        margin-bottom: 16px;
+      }
+
+      .game-description {
+        margin-bottom: 18px;
+      }
+
+      .feature-strip {
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Nexora IT Solutions Home">
+        <span class="brand-emblem" aria-hidden="true"></span>
+        <span>NEXORA IT SOLUTIONS</span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Primary Navigation">
+        <a class="nav-tab is-active" href="index.html" aria-current="page">Home</a>
+        <a class="nav-tab" href="app-ads.txt" type="text/plain">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <polyline points="10 13 8 15 10 17"/>
+            <polyline points="14 13 16 15 14 17"/>
+          </svg>
+          <span>app-ads.txt</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-stage">
+    <section class="game-card" aria-labelledby="game-title">
+      <div class="card-content">
+        <span class="studio-kicker">Official Android Game</span>
+
+        <h1 id="game-title" class="game-title">CHECKERS ONLINE</h1>
+        <p class="game-subtitle">WORLD ARENA</p>
+
+        <p class="game-tagline">Think Smart. Play Bold. Conquer the World.</p>
+        <p class="game-description">
+          Play checkers online and offline. Challenge your friends and compete with players around the world.
+        </p>
+
+        <ul class="feature-strip" aria-label="Game highlights">
+          <li class="feature-item">
+            <span class="feature-dot" aria-hidden="true"></span>
+            <span>Online &amp; Offline</span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-dot" aria-hidden="true"></span>
+            <span>Play With Friends</span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-dot" aria-hidden="true"></span>
+            <span>Global Competition</span>
+          </li>
+        </ul>
+
+        <div class="cta-row">
+          <a
+            class="play-button"
+            href="https://play.google.com/store/apps/details?id=com.nexora.checkers"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Download Checkers Online: World Arena on Google Play"
+          >
+            <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3.609 1.814 13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.149c0-.517.224-.998.609-1.335zm10.89 10.893 2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658 16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+            </svg>
+            <span class="play-text">
+              <span class="play-kicker">GET IT ON</span>
+              <span class="play-label">Google Play</span>
+            </span>
+          </a>
+          <span class="platform-note">Android &bull; Official Release</span>
+        </div>
+      </div>
+
+      <div class="card-showcase">
+        <div class="emblem-frame">
+          <img
+            class="game-logo"
+            src="assets/logo.png"
+            alt="Checkers Online: World Arena official game logo"
+            width="218"
+            height="218"
+          >
+        </div>
+        <span class="emblem-caption">World Arena Edition</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">&copy; 2026 Nexora IT Solutions</div>
+  </footer>
+</body>
+</html>
