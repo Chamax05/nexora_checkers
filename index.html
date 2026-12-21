@@ -9,10 +9,8 @@
   <meta property="og:title" content="Checkers Online: World Arena — Nexora IT Solutions">
   <meta property="og:description" content="Think Smart. Play Bold. Conquer the World. Play checkers online and offline on Android.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/logo.png">
   <title>Checkers Online: World Arena — Nexora IT Solutions</title>
-  <link rel="icon" type="image/png" href="assets/logo.png">
-  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0C10'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23D4AF37' stroke-width='2' stroke-opacity='0.6'/%3E%3Ccircle cx='32' cy='34' r='20' fill='%23161822' stroke='%23D4AF37' stroke-width='2.5'/%3E%3Cpath d='M21 39l-2-13 7 6 6-9 6 9 7-6-2 13H21zm1 3h20v3H22v-3z' fill='%23D4AF37'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -495,7 +493,7 @@
       display: block;
       width: 218px;
       height: 218px;
-      object-fit: cover;
+      overflow: hidden;
       border-radius: 22px;
       border: 1.5px solid rgba(212, 175, 55, 0.5);
       background-color: #0E1016;
@@ -844,13 +842,101 @@
 
       <div class="card-showcase">
         <div class="emblem-frame">
-          <img
+          <svg
             class="game-logo"
-            src="assets/logo.png"
-            alt="Checkers Online: World Arena official game logo"
+            viewBox="0 0 220 220"
             width="218"
             height="218"
+            role="img"
+            aria-label="Checkers Online: World Arena official emblem"
+            xmlns="http://www.w3.org/2000/svg"
           >
+            <defs>
+              <linearGradient id="bg-obsidian" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#171A24"/>
+                <stop offset="55%" stop-color="#0E1017"/>
+                <stop offset="100%" stop-color="#090A0F"/>
+              </linearGradient>
+              <pattern id="board-diag" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect width="16" height="16" fill="#D4AF37" fill-opacity="0.045"/>
+                <rect x="16" y="16" width="16" height="16" fill="#D4AF37" fill-opacity="0.045"/>
+              </pattern>
+              <radialGradient id="aura" cx="50%" cy="48%" r="48%">
+                <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.22"/>
+                <stop offset="60%" stop-color="#D4AF37" stop-opacity="0.05"/>
+                <stop offset="100%" stop-color="#0B0C10" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="gold-metal" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFF0B2"/>
+                <stop offset="28%" stop-color="#E6C35A"/>
+                <stop offset="55%" stop-color="#D4AF37"/>
+                <stop offset="82%" stop-color="#9A7519"/>
+                <stop offset="100%" stop-color="#DFBA4B"/>
+              </linearGradient>
+              <linearGradient id="gold-vertical" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFF2BC"/>
+                <stop offset="48%" stop-color="#D4AF37"/>
+                <stop offset="100%" stop-color="#8C6813"/>
+              </linearGradient>
+              <linearGradient id="piece-face" x1="0" y1="0" x2="0.8" y2="1">
+                <stop offset="0%" stop-color="#272B38"/>
+                <stop offset="52%" stop-color="#14161F"/>
+                <stop offset="100%" stop-color="#0B0C11"/>
+              </linearGradient>
+              <radialGradient id="drop-shadow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#000000" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Backdrop & subtle diagonal checkers board -->
+            <rect width="220" height="220" fill="url(#bg-obsidian)"/>
+            <rect width="220" height="220" fill="url(#board-diag)"/>
+            <rect width="220" height="220" fill="url(#aura)"/>
+
+            <!-- Ornate beveled gold inner border -->
+            <path d="M24 12 H196 L208 24 V196 L196 208 H24 L12 196 V24 Z" fill="none" stroke="url(#gold-metal)" stroke-width="1.4" stroke-opacity="0.72"/>
+            <path d="M27 17 H193 L203 27 V193 L193 203 H27 L17 193 V27 Z" fill="none" stroke="#D4AF37" stroke-width="0.6" stroke-opacity="0.32"/>
+
+            <!-- Ground shadow -->
+            <ellipse cx="110" cy="158" rx="66" ry="20" fill="url(#drop-shadow)"/>
+
+            <!-- Bottom King Disc (Stacked Base) -->
+            <path d="M48 124 V138 C48 156 76 168 110 168 C144 168 172 156 172 138 V124 Z" fill="url(#gold-metal)"/>
+            <path d="M51 128 V137 C51 153 77 164 110 164 C143 164 169 153 169 137 V128 Z" fill="#13151E"/>
+            <path d="M48 134 C48 152 76 164 110 164 C144 164 172 152 172 134" fill="none" stroke="url(#gold-metal)" stroke-width="2.4"/>
+            <ellipse cx="110" cy="124" rx="62" ry="26" fill="url(#piece-face)" stroke="url(#gold-metal)" stroke-width="2.2"/>
+
+            <!-- Top King Disc -->
+            <path d="M53 96 V113 C53 130 78.5 142 110 142 C141.5 142 167 130 167 113 V96 Z" fill="url(#gold-metal)"/>
+            <path d="M56 101 V112 C56 127 80 138 110 138 C140 138 164 127 164 112 V101 Z" fill="#12141D"/>
+            <path d="M53 109 C53 126 78.5 138 110 138 C141.5 138 167 126 167 109" fill="none" stroke="url(#gold-metal)" stroke-width="2"/>
+
+            <!-- Top Surface & Concentric Gold Rings -->
+            <ellipse cx="110" cy="96" rx="57" ry="30" fill="url(#piece-face)" stroke="url(#gold-metal)" stroke-width="2.6"/>
+            <ellipse cx="110" cy="96" rx="46" ry="23.5" fill="none" stroke="url(#gold-metal)" stroke-width="1.8" stroke-opacity="0.9"/>
+            <ellipse cx="110" cy="96" rx="41" ry="20.5" fill="none" stroke="#F6E3A0" stroke-width="0.7" stroke-opacity="0.35"/>
+
+            <!-- Embossed Royal Gold Crown -->
+            <g transform="translate(110 95)">
+              <path
+                d="M-24 10 L-29 -9 L-14 0 L0 -15 L14 0 L29 -9 L24 10 C10 13 -10 13 -24 10 Z"
+                fill="url(#gold-vertical)"
+                stroke="#FFF3C4"
+                stroke-width="0.9"
+                stroke-linejoin="round"
+              />
+              <!-- Crown base band -->
+              <path
+                d="M-22 14 C-9 17 9 17 22 14 L23 18 C9 21 -9 21 -23 18 Z"
+                fill="url(#gold-metal)"
+              />
+              <!-- Crown apex diamonds -->
+              <polygon points="0,-20 2.8,-17 0,-14 -2.8,-17" fill="#FFF2BC"/>
+              <polygon points="-29,-13.5 -26.8,-11.3 -29,-9.1 -31.2,-11.3" fill="#F0D378"/>
+              <polygon points="29,-13.5 31.2,-11.3 29,-9.1 26.8,-11.3" fill="#F0D378"/>
+            </g>
+          </svg>
         </div>
         <span class="emblem-caption">World Arena Edition</span>
       </div>
